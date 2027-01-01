@@ -4,258 +4,526 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="GamerZone : découvre des défis Roblox, Minecraft et Fortnite, crée ton pseudo gaming et teste tes connaissances avec nos quiz.">
-<meta name="theme-color" content="#101225">
-<title>GamerZone - Défis, quiz et outils gaming</title>
+<meta name="description" content="GamerZone : défis, quiz, pseudos et univers gaming Roblox, Minecraft et Fortnite.">
+<title>GamerZone | Ton univers gaming</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101225;color:#f5f5ff;font-family:Arial,sans-serif}
-header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;background:#171a32;border-bottom:1px solid #303456;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:900;color:#a78bfa}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-a{color:#ddd;text-decoration:none}
-a:hover{color:#a78bfa}
-.hero{text-align:center;padding:75px 20px 55px;background:radial-gradient(ellipse at top,#39306d,#101225 70%)}
-.hero h1{font-size:clamp(35px,6vw,58px);margin:0 0 15px}
-.hero h1 span{color:#a78bfa}
-.hero p{color:#c3c6dc;font-size:18px}
-.container{max-width:1050px;margin:auto;padding:25px 20px}
-.section-title{font-size:27px;margin:35px 0 20px}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.game{padding:25px;border:1px solid #343957;border-radius:17px;background:#1a2039}
-.game h3{font-size:22px;margin:0 0 10px}
-.game p{color:#c1c5db;line-height:1.5}
-.card{background:#1a2039;border:1px solid #343957;border-radius:17px;padding:25px;margin:20px 0}
-.card h2{color:#b9a2ff;margin-top:0}
-button,select{border:0;border-radius:9px;padding:12px 17px;font-weight:bold;font-size:15px}
-button{background:#8056e9;color:white;cursor:pointer}
-button:hover{background:#9b7afa}
-select{background:#303958;color:white;border:1px solid #596080}
-.result{color:#79e6d0;font-size:19px;font-weight:bold;margin-top:20px;line-height:1.5}
-.quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
-.quiz-options button{background:#303958}
-.quiz-options button:hover{background:#4b4d80}
-#feedback{margin-top:15px;font-weight:bold}
-.score{color:#79e6d0;font-weight:bold}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:17px}
-footer{text-align:center;color:#9da3bd;padding:35px 15px;border-top:1px solid #303456;margin-top:40px}
-@media(max-width:700px){.games,.tools{grid-template-columns:1fr}header{align-items:flex-start;gap:12px;flex-direction:column}.quiz-options{grid-template-columns:1fr}.hero{padding-top:50px}}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #080914;
+  color: #f5f5ff;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,9,20,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #25213f;
+  padding: 17px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #9c68ff;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #c5c5d8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover { color: #ad7aff; }
+
+.hero {
+  text-align: center;
+  padding: 100px 20px 85px;
+  background:
+    radial-gradient(ellipse at 50% 20%, #48218b55, transparent 55%),
+    radial-gradient(ellipse at 90% 80%, #0757a833, transparent 45%);
+}
+
+.tag {
+  display: inline-block;
+  color: #c8a9ff;
+  background: #24143e;
+  border: 1px solid #673bb0;
+  border-radius: 30px;
+  padding: 7px 15px;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1.08;
+  margin-bottom: 20px;
+  letter-spacing: -3px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #a56cff, #4c9dff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #aaaac1;
+  max-width: 580px;
+  margin: 0 auto 30px;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  cursor: pointer;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #8751ef, #3979ed);
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 5px 25px #7143d344;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px #7143d377;
+}
+
+section {
+  padding: 65px 7%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  color: #9292ac;
+  margin-bottom: 28px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.game {
+  min-height: 190px;
+  padding: 25px;
+  border: 1px solid #30294d;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #17162b, #101323);
+  transition: .25s;
+}
+
+.game:hover {
+  transform: translateY(-6px);
+  border-color: #9364ed;
+  box-shadow: 0 10px 35px #7944d522;
+}
+
+.game .emoji { font-size: 35px; }
+
+.game h3 {
+  font-size: 21px;
+  margin: 12px 0 5px;
+}
+
+.game p {
+  color: #aaaac1;
+  font-size: 14px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.tool {
+  background: #121426;
+  border: 1px solid #30294d;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.tool h3 { margin-bottom: 8px; }
+
+.tool p {
+  color: #aaaac1;
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.result {
+  margin-top: 17px;
+  padding: 13px;
+  border-radius: 9px;
+  background: #211b3c;
+  color: #c9adff;
+  min-height: 48px;
+  text-align: center;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid #393153;
+  background: #0c0e1c;
+  color: white;
+  margin-bottom: 13px;
+}
+
+.quiz-question {
+  font-size: 18px;
+  margin: 18px 0;
+}
+
+.answers {
+  display: grid;
+  gap: 10px;
+}
+
+.answer {
+  background: #1a1b31;
+  color: white;
+  border: 1px solid #393153;
+  border-radius: 9px;
+  padding: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.answer:hover { border-color: #9c68ff; }
+
+.answer:disabled {
+  cursor: default;
+  opacity: .8;
+}
+
+footer {
+  text-align: center;
+  color: #85859d;
+  padding: 35px 15px;
+  border-top: 1px solid #25213f;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header { justify-content: center; }
+  nav { justify-content: center; gap: 13px; }
+  .hero { padding-top: 70px; }
+  section { padding: 45px 6%; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">🎮 GamerZone</div>
+  <div class="logo">GAMER<span>ZONE</span></div>
   <nav>
     <a href="#jeux">Jeux</a>
-    <a href="#defis">Défis</a>
     <a href="#outils">Outils</a>
     <a href="#quiz">Quiz</a>
   </nav>
 </header>
 
-<section class="hero">
-  <h1>Bienvenue sur <span>GamerZone</span></h1>
-  <p>Des défis, des quiz et des outils pour les passionnés de gaming.</p>
-  <a href="#jeux"><button>Découvrir les jeux ↓</button></a>
-</section>
+<main>
 
-<main class="container">
+<div class="hero">
+  <div class="tag">⚡ TON UNIVERS GAMING</div>
+  <h1>ENTRE DANS<br><span class="gradient">LA ZONE.</span></h1>
+  <p>Découvre des défis, teste tes connaissances et trouve ton prochain pseudo gaming. Tout commence ici.</p>
+  <a class="btn" href="#jeux">Explorer GamerZone →</a>
+</div>
 
 <section id="jeux">
-  <h2 class="section-title">🔥 Choisis ton univers</h2>
-  <div class="games">
-    <article class="game">
-      <h3>🧱 Minecraft</h3>
-      <p>Survie, construction et défis : teste tes talents de joueur.</p>
-      <a href="#defis"><button onclick="selectGame('Minecraft')">Découvrir</button></a>
-    </article>
-    <article class="game">
-      <h3>🔵 Roblox</h3>
-      <p>Des challenges amusants et des idées pour tes prochaines parties.</p>
-      <a href="#defis"><button onclick="selectGame('Roblox')">Découvrir</button></a>
-    </article>
-    <article class="game">
-      <h3>🏝️ Fortnite</h3>
-      <p>Des défis pour rendre tes parties encore plus originales.</p>
-      <a href="#defis"><button onclick="selectGame('Fortnite')">Découvrir</button></a>
-    </article>
-  </div>
-</section>
+  <h2 class="section-title">🎮 Tes univers préférés</h2>
+  <p class="section-subtitle">Choisis ton terrain de jeu.</p>
 
-<section id="defis">
-  <h2 class="section-title">🔥 Générateur de défis</h2>
-  <div class="card">
-    <h2>Ton prochain challenge</h2>
-    <p>Choisis un jeu et découvre un défi à essayer.</p>
-    <select id="gameSelect">
-      <option>Roblox</option>
-      <option>Minecraft</option>
-      <option>Fortnite</option>
-    </select>
-    <button onclick="generateChallenge()">Générer un défi</button>
-    <div class="result" id="challengeResult">Ton prochain défi apparaîtra ici !</div>
+  <div class="games">
+    <div class="game">
+      <div class="emoji">🟥</div>
+      <h3>Roblox</h3>
+      <p>Défis, aventures et expériences à découvrir.</p>
+    </div>
+
+    <div class="game">
+      <div class="emoji">⛏️</div>
+      <h3>Minecraft</h3>
+      <p>Construis, explore et relève des challenges.</p>
+    </div>
+
+    <div class="game">
+      <div class="emoji">🏝️</div>
+      <h3>Fortnite</h3>
+      <p>Teste tes compétences et change ta façon de jouer.</p>
+    </div>
   </div>
 </section>
 
 <section id="outils">
-  <h2 class="section-title">🛠️ Outils gaming</h2>
+  <h2 class="section-title">🛠️ Les outils GamerZone</h2>
+  <p class="section-subtitle">Des outils pour pimenter tes parties.</p>
+
   <div class="tools">
-    <div class="card">
-      <h2>👤 Générateur de pseudos</h2>
-      <p>Besoin d'un pseudo original pour jouer ?</p>
-      <button onclick="generateName()">Créer un pseudo</button>
-      <div class="result" id="nameResult">Ton pseudo apparaîtra ici !</div>
+
+    <div class="tool">
+      <h3>🎲 Générateur de défis</h3>
+      <p>Choisis ton jeu et découvre un nouveau défi.</p>
+
+      <select id="gameChoice">
+        <option value="roblox">Roblox</option>
+        <option value="minecraft">Minecraft</option>
+        <option value="fortnite">Fortnite</option>
+      </select>
+
+      <button class="btn" onclick="generateChallenge()">Générer un défi</button>
+      <div class="result" id="challengeResult">Ton défi apparaîtra ici.</div>
     </div>
-    <div class="card">
-      <h2>🎲 Défi surprise</h2>
-      <p>Tu ne sais pas à quoi jouer ? Laisse le hasard décider.</p>
-      <button onclick="surprise()">Surprends-moi !</button>
-      <div class="result" id="surpriseResult">Une surprise t'attend !</div>
+
+    <div class="tool">
+      <h3>✨ Générateur de pseudo</h3>
+      <p>Besoin d'un nouveau nom pour tes parties ?</p>
+
+      <button class="btn" onclick="generateName()">Créer mon pseudo</button>
+      <div class="result" id="nameResult">Ton prochain pseudo t'attend.</div>
     </div>
+
+    <div class="tool">
+      <h3>🎯 Défi surprise</h3>
+      <p>Tu ne sais pas quoi faire ? Laisse le hasard décider.</p>
+
+      <button class="btn" onclick="surprise()">Surprends-moi !</button>
+      <div class="result" id="surpriseResult">Prêt à relever le défi ?</div>
+    </div>
+
   </div>
 </section>
 
 <section id="quiz">
-  <h2 class="section-title">🧠 Quiz gaming</h2>
-  <div class="card">
-    <h2>Teste tes connaissances</h2>
-    <p class="score" id="score">Question 1 / 9</p>
-    <h3 id="question">Chargement...</h3>
-    <div class="quiz-options" id="answers"></div>
-    <div id="feedback"></div>
-    <button id="nextButton" onclick="nextQuestion()" style="display:none;margin-top:18px">Question suivante →</button>
-    <button id="restartButton" onclick="restartQuiz()" style="display:none;margin-top:18px">Recommencer</button>
+  <h2 class="section-title">🧠 Le quiz gaming</h2>
+  <p class="section-subtitle">Teste tes connaissances avec 5 questions.</p>
+
+  <div class="tool">
+    <div id="quizArea">
+      <h3 id="questionNumber">Question 1 / 5</h3>
+      <div class="quiz-question" id="questionText"></div>
+      <div class="answers" id="answers"></div>
+      <div class="result" id="quizFeedback">Choisis une réponse !</div>
+      <p id="score" style="margin-top:12px;color:#aaaac1"></p>
+    </div>
+    <button class="btn" id="nextButton" style="margin-top:18px" onclick="nextQuestion()">Question suivante →</button>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <p><strong>🎮 GamerZone</strong> — Le coin des passionnés de gaming.</p>
-  <p>Site indépendant réalisé par un passionné. Non affilié aux éditeurs des jeux mentionnés.</p>
+  <div class="logo">GAMER<span>ZONE</span></div>
+  <p>Ton univers gaming, au même endroit.</p>
+  <p style="margin-top:10px">© 2027 GamerZone — Site indépendant non affilié aux jeux présentés.</p>
 </footer>
 
 <script>
 const challenges = {
-  Minecraft: [
-    "Construis une maison avec seulement trois matériaux différents.",
-    "Explore une grotte sans utiliser de torches.",
+  roblox: [
+    "Découvre un jeu Roblox auquel tu n'as jamais joué.",
+    "Termine une partie sans utiliser d'aide.",
+    "Teste trois expériences différentes.",
+    "Essaie de battre ton meilleur score.",
+    "Joue avec une stratégie complètement différente."
+  ],
+  minecraft: [
+    "Construis une maison avec trois matériaux maximum.",
+    "Explore un biome que tu connais peu.",
     "Crée une ferme automatique.",
-    "Construis un pont entre deux montagnes.",
-    "Passe une journée dans le jeu sans fabriquer d'épée.",
-    "Construis une base secrète sous terre."
+    "Construis un petit village.",
+    "Pars explorer sans utiliser de carte."
   ],
-  Roblox: [
-    "Essaie trois expériences Roblox que tu n'as jamais testées.",
-    "Termine un parcours sans sauter si le jeu le permet.",
-    "Joue à un jeu choisi au hasard par un ami.",
-    "Trouve une expérience avec une note élevée et découvre-la.",
-    "Fais découvrir ton jeu Roblox préféré à un ami.",
-    "Réussis un parcours en un minimum d'essais."
-  ],
-  Fortnite: [
-    "Essaie de terminer une partie avec un équipement choisi au hasard.",
-    "Joue une partie en utilisant une stratégie différente de d'habitude.",
-    "Fais une partie avec un ami et fixez-vous un objectif commun.",
-    "Explore une zone de la carte que tu connais peu.",
-    "Essaie une nouvelle combinaison d'objets.",
-    "Travaille ta précision dans un mode d'entraînement."
+  fortnite: [
+    "Essaie une nouvelle stratégie de partie.",
+    "Joue avec une arme que tu utilises rarement.",
+    "Explore une zone que tu évites habituellement.",
+    "Essaie de finir dans le top 10.",
+    "Joue une partie avec un ami en changeant vos rôles."
   ]
 };
 
-function selectGame(game){
-  document.getElementById("gameSelect").value=game;
-  document.getElementById("defis").scrollIntoView({behavior:"smooth"});
+function pick(array) {
+  return array[Math.floor(Math.random() * array.length)];
 }
 
-function generateChallenge(){
-  const game=document.getElementById("gameSelect").value;
-  const list=challenges[game];
-  const item=list[Math.floor(Math.random()*list.length)];
-  document.getElementById("challengeResult").textContent=item;
+function generateChallenge() {
+  const game = document.getElementById("gameChoice").value;
+  document.getElementById("challengeResult").textContent =
+    pick(challenges[game]);
 }
 
-const first=["Pixel","Shadow","Ultra","Mega","Cyber","Nova","Dark","Turbo","Frost","Lucky"];
-const second=["Player","Ninja","Gamer","Fox","Storm","Wolf","Dragon","Master","Star","Hero"];
-
-function generateName(){
-  const name=first[Math.floor(Math.random()*first.length)]+second[Math.floor(Math.random()*second.length)]+Math.floor(Math.random()*900+100);
-  document.getElementById("nameResult").textContent=name;
-}
-
-function surprise(){
-  const games=["Minecraft","Roblox","Fortnite"];
-  const game=games[Math.floor(Math.random()*games.length)];
-  selectGame(game);
-  generateChallenge();
-  document.getElementById("surpriseResult").textContent="Aujourd'hui, ton univers est : "+game+" !";
-}
-
-const questions=[
-  {q:"Dans quel jeu trouve-t-on la carte Erangel ?",a:["Minecraft","PUBG","Rocket League","The Sims"],c:1},
-  {q:"Quel matériau permet de fabriquer une table de craft dans Minecraft ?",a:["Bois","Diamant","Fer","Pierre"],c:0},
-  {q:"Quel est le nom de la monnaie virtuelle de Roblox ?",a:["V-Bucks","Robux","Coins","Gems"],c:1},
-  {q:"Quel studio développe Fortnite ?",a:["Mojang","Epic Games","Nintendo","Valve"],c:1},
-  {q:"Quel jeu est principalement connu pour ses constructions en blocs ?",a:["Minecraft","Valorant","FIFA","Among Us"],c:0},
-  {q:"Dans Rocket League, que contrôle-t-on ?",a:["Un avion","Une voiture","Un bateau","Un robot"],c:1},
-  {q:"Comment s'appelle le monde de départ classique de Minecraft ?",a:["La Terre","L'Overworld","Le Nether","L'End"],c:1},
-  {q:"Quel type de jeu est Roblox ?",a:["Une plateforme de jeux","Un jeu de course uniquement","Un jeu de football","Un jeu de cuisine"],c:0},
-  {q:"Quel est le nom du studio derrière Minecraft ?",a:["Mojang","Epic Games","Ubisoft","Rockstar"],c:0}
+const firstNames = [
+  "Shadow", "Dark", "Neo", "Pixel", "Ghost",
+  "Ultra", "Frost", "Cyber", "Storm", "Nova"
 ];
 
-let current=0,points=0,answered=false;
+const secondNames = [
+  "Wolf", "Player", "Master", "Legend", "Knight",
+  "Dragon", "Hunter", "Spark", "Ninja", "Cube"
+];
 
-function showQuestion(){
-  answered=false;
-  const q=questions[current];
-  document.getElementById("score").textContent="Question "+(current+1)+" / "+questions.length+" — Score : "+points;
-  document.getElementById("question").textContent=q.q;
-  document.getElementById("feedback").textContent="";
-  document.getElementById("nextButton").style.display="none";
-  document.getElementById("restartButton").style.display="none";
-  const area=document.getElementById("answers");
-  area.innerHTML="";
-  q.a.forEach((answer,index)=>{
-    const button=document.createElement("button");
-    button.textContent=answer;
-    button.onclick=()=>checkAnswer(index);
+function generateName() {
+  const name = pick(firstNames) + pick(secondNames) +
+    Math.floor(Math.random() * 99 + 1);
+  document.getElementById("nameResult").textContent = name;
+}
+
+function surprise() {
+  const all = Object.values(challenges).flat();
+  document.getElementById("surpriseResult").textContent = pick(all);
+}
+
+const questions = [
+  {
+    q: "Quel studio a créé Minecraft ?",
+    a: ["Epic Games", "Mojang", "Valve"],
+    correct: 1
+  },
+  {
+    q: "Quel est le nom de la monnaie virtuelle de Roblox ?",
+    a: ["V-Bucks", "Coins", "Robux"],
+    correct: 2
+  },
+  {
+    q: "En quelle année Fortnite Battle Royale est-il sorti ?",
+    a: ["2017", "2019", "2015"],
+    correct: 0
+  },
+  {
+    q: "Quel matériau permet de fabriquer une table d'enchantement dans Minecraft ?",
+    a: ["Du fer", "Des diamants", "De l'or"],
+    correct: 1
+  },
+  {
+    q: "Quel est le nom du moteur de jeu utilisé pour créer de nombreuses expériences Roblox ?",
+    a: ["Roblox Studio", "Unity", "Unreal Engine"],
+    correct: 0
+  }
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function showQuestion() {
+  answered = false;
+  const q = questions[current];
+
+  document.getElementById("questionNumber").textContent =
+    "Question " + (current + 1) + " / " + questions.length;
+  document.getElementById("questionText").textContent = q.q;
+  document.getElementById("quizFeedback").textContent = "Choisis une réponse !";
+  document.getElementById("score").textContent = "Score : " + points;
+  document.getElementById("nextButton").textContent =
+    current === questions.length - 1 ? "Voir mon résultat" : "Question suivante →";
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  q.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer;
+    button.onclick = () => checkAnswer(index);
     area.appendChild(button);
   });
 }
 
-function checkAnswer(index){
-  if(answered)return;
-  answered=true;
-  const correct=questions[current].c;
-  if(index===correct){
+function checkAnswer(index) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[current];
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach(button => button.disabled = true);
+
+  if (index === q.correct) {
     points++;
-    document.getElementById("feedback").textContent="✅ Bonne réponse !";
-  }else{
-    document.getElementById("feedback").textContent="❌ Mauvaise réponse. La bonne réponse était : "+questions[current].a[correct];
+    document.getElementById("quizFeedback").textContent = "✅ Bonne réponse !";
+  } else {
+    document.getElementById("quizFeedback").textContent =
+      "❌ Pas tout à fait ! Réponse : " + q.a[q.correct];
   }
-  document.getElementById("score").textContent="Question "+(current+1)+" / "+questions.length+" — Score : "+points;
-  document.querySelectorAll(".quiz-options button").forEach(button=>button.disabled=true);
-  if(current<questions.length-1){
-    document.getElementById("nextButton").style.display="inline-block";
-  }else{
-    document.getElementById("feedback").textContent+=" Quiz terminé ! Tu as obtenu "+points+" / "+questions.length+".";
-    document.getElementById("restartButton").style.display="inline-block";
-  }
+
+  document.getElementById("score").textContent = "Score : " + points;
 }
 
-function nextQuestion(){
-  current++;
-  showQuestion();
-}
+function nextQuestion() {
+  if (!answered) {
+    document.getElementById("quizFeedback").textContent =
+      "Choisis d'abord une réponse !";
+    return;
+  }
 
-function restartQuiz(){
-  current=0;
-  points=0;
-  showQuestion();
+  if (current < questions.length - 1) {
+    current++;
+    showQuestion();
+  } else {
+    document.getElementById("quizArea").innerHTML =
+      "<h2>🏆 Quiz terminé !</h2><p style='margin-top:15px'>Ton score : " +
+      points + " / " + questions.length +
+      "</p><p style='color:#aaaac1;margin-top:10px'>Merci d'avoir joué sur GamerZone !</p>";
+    document.getElementById("nextButton").textContent = "Recommencer";
+    document.getElementById("nextButton").onclick = () => {
+      current = 0;
+      points = 0;
+      document.getElementById("quizArea").innerHTML =
+        '<h3 id="questionNumber"></h3><div class="quiz-question" id="questionText"></div><div class="answers" id="answers"></div><div class="result" id="quizFeedback"></div><p id="score" style="margin-top:12px;color:#aaaac1"></p>';
+      document.getElementById("nextButton").onclick = nextQuestion;
+      showQuestion();
+    };
+  }
 }
 
 showQuestion();
 </script>
+
 </body>
 </html>
