@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GamerZone - Le coin des gamers</title>
+<meta name="description" content="Des défis gaming, des pseudos originaux et des quiz pour tester tes connaissances.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:35px 20px;text-align:center;background:linear-gradient(120deg,#171b42,#30205b)}
+header h1{font-size:38px;margin:0;color:#a99aff}
+header p{color:#d5d4ed}
+nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:16px}
+button{border:0;border-radius:10px;padding:12px 17px;background:#7657ed;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#927aff}
+main{max-width:950px;margin:20px auto;padding:0 16px}
+.card{background:#151c32;border:1px solid #293453;border-radius:16px;padding:23px;margin:18px 0}
+h2{color:#b8aaff;margin-top:0}
+.result{font-size:20px;font-weight:bold;color:#8ee8d0;min-height:55px;margin:20px 0}
+select{padding:10px;border-radius:8px;background:#252e49;color:white;border:1px solid #596584}
+.question{font-size:18px;margin:15px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answers button{background:#303b5d}
+.answers button:hover{background:#51458c}
+#feedback{min-height:28px;color:#8ee8d0}
+footer{text-align:center;color:#8b96b5;padding:30px}
+@media(max-width:550px){.answers{grid-template-columns:1fr}header h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 GamerZone</h1>
+<p>Des défis, des quiz et des idées pour les gamers !</p>
+</header>
+
+<nav>
+<button onclick="showSection('defis')">Défis</button>
+<button onclick="showSection('pseudo')">Pseudos</button>
+<button onclick="showSection('quiz')">Quiz</button>
+</nav>
+
+<main>
+<section class="card" id="defis">
+<h2>🔥 Générateur de défis</h2>
+<p>Choisis un jeu et découvre ton prochain défi.</p>
+<select id="game">
+<option value="fortnite">Fortnite</option>
+<option value="minecraft">Minecraft</option>
+<option value="fc">EA Sports FC</option>
+<option value="general">Tous les jeux</option>
+</select>
+<button onclick="generateChallenge()">Générer un défi</button>
+<div class="result" id="challenge">Ton prochain défi apparaîtra ici !</div>
+</section>
+
+<section class="card" id="pseudo">
+<h2>👤 Générateur de pseudos</h2>
+<p>Besoin d'un pseudo original ?</p>
+<button onclick="generateName()">Créer un pseudo</button>
+<div class="result" id="nickname">Ton futur pseudo apparaîtra ici !</div>
+</section>
+
+<section class="card" id="quiz">
+<h2>🧠 Quiz gaming</h2>
+<p>Teste tes connaissances !</p>
+<div class="question" id="question">Clique pour commencer le quiz.</div>
+<div class="answers" id="answers"></div>
+<p id="feedback"></p>
+<p id="score">Score : 0</p>
+<button onclick="startQuiz()">Commencer / Recommencer</button>
+</section>
+</main>
+
+<footer>GamerZone © 2027 - Créé pour les passionnés de jeux vidéo.</footer>
+
+<script>
+const challenges = {
+fortnite:[
+"Termine une partie en utilisant uniquement des objets trouvés dans des coffres.",
+"Fais une partie en changeant de stratégie à chaque zone.",
+"Essaie de terminer une partie avec un équipement choisi au hasard.",
+"Joue une partie en équipe et laisse un coéquipier choisir ton équipement."
+],
+minecraft:[
+"Construis une petite maison avec seulement trois matériaux.",
+"Explore une zone que tu n'as jamais visitée.",
+"Fabrique un objet que tu n'as encore jamais fabriqué.",
+"Construis un pont original entre deux endroits."
+],
+fc:[
+"Joue un match avec une équipe que tu connais peu.",
+"Marque un but avec un joueur que tu utilises rarement.",
+"Fais un match en essayant une nouvelle formation.",
+"Remporte un match en faisant tourner ton effectif."
+],
+general:[
+"Joue une partie avec une règle inventée par tes amis.",
+"Découvre un jeu auquel tu n'as jamais joué.",
+"Essaie de battre ton meilleur score personnel.",
+"Fais une partie en utilisant une stratégie inhabituelle."
+]
+};
+
+function generateChallenge(){
+ const game=document.getElementById("game").value;
+ const list=challenges[game];
+ const item=list[Math.floor(Math.random()*list.length)];
+ document.getElementById("challenge").textContent=item;
+}
+
+const first=["Shadow","Pixel","Nova","Turbo","Frost","Cosmic","Blaze","Ghost","Storm","Neo"];
+const second=["Fox","Player","Wolf","Knight","Master","Dragon","Cube","Legend","Spark","Gamer"];
+
+function generateName(){
+ const a=first[Math.floor(Math.random()*first.length)];
+ const b=second[Math.floor(Math.random()*second.length)];
+ const n=Math.floor(Math.random()*99)+1;
+ document.getElementById("nickname").textContent=a+b+n;
+}
+
+const questions=[
+{q:"Quel studio a créé Minecraft ?",a:["Mojang","Nintendo","Epic Games","Ubisoft"],c:0},
+{q:"Dans quel jeu trouve-t-on la carte Erangel ?",a:["Minecraft","PUBG","Rocket League","The Sims"],c:1},
+{q:"Quel est le nom de la console de Sony ?",a:["Xbox","Switch","PlayStation","Steam Deck"],c:2},
+{q:"Dans quel jeu construit-on avec des blocs ?",a:["Minecraft","EA Sports FC","Fall Guys","Valorant"],c:0},
+{q:"Quel sport retrouve-t-on dans Rocket League ?",a:["Basket","Football avec des voitures","Tennis","Rugby"],c:1}
+];
+
+let current=0;
+let points=0;
+let answered=false;
+
+function startQuiz(){
+ current=0;
+ points=0;
+ answered=false;
+ document.getElementById("score").textContent="Score : 0";
+ document.getElementById("feedback").textContent="";
+ showQuestion();
+}
+
+function showQuestion(){
+ if(current>=questions.length){
+  document.getElementById("question").textContent="Quiz terminé ! Ton score : "+points+"/"+questions.length;
+  document.getElementById("answers").innerHTML="";
+  return;
+ }
+ answered=false;
+ const q=questions[current];
+ document.getElementById("question").textContent=(current+1)+". "+q.q;
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ q.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.textContent=answer;
+  btn.onclick=()=>checkAnswer(index);
+  area.appendChild(btn);
+ });
+}
+
+function checkAnswer(index){
+ if(answered)return;
+ answered=true;
+ const correct=questions[current].c;
+ if(index===correct){
+  points++;
+  document.getElementById("feedback").textContent="Bonne réponse ! 🎉";
+ }else{
+  document.getElementById("feedback").textContent="Pas tout à fait ! La bonne réponse était : "+questions[current].a[correct];
+ }
+ document.getElementById("score").textContent="Score : "+points;
+ const next=document.createElement("button");
+ next.textContent="Question suivante";
+ next.onclick=()=>{
+  current++;
+  document.getElementById("feedback").textContent="";
+  showQuestion();
+ };
+ document.getElementById("answers").appendChild(next);
+}
+
+function showSection(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
